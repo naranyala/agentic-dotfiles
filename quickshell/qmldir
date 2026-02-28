@@ -9,3 +9,4 @@ BarContainer.qml
 StartSection.qml
 TaskList.qml
 SystemTraySection.qml
+SessionSection.qml

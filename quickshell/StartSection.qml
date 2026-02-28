@@ -65,32 +65,34 @@ Rectangle {
 
 ListModel {
     id: pinnedAppsModel
-    
+
     // Format: {name: "Display Name", icon: "icon-name", command: "executable"}
     // Icons are looked up from the system icon theme
-    
+
+    // KDE Applications
     ListElement {
         name: "Files"
-        icon: "org.gnome.Nautilus"
-        command: "nautilus"
+        icon: "org.kde.dolphin"
+        command: "dolphin"
     }
-    
+
     ListElement {
         name: "Terminal"
-        icon: "org.kde.kitty"
-        command: "kitty"
+        icon: "org.kde.konsole"
+        command: "konsole"
     }
-    
+
+    ListElement {
+        name: "Editor"
+        icon: "org.kde.kate"
+        command: "kate"
+    }
+
+    // Web Browser
     ListElement {
         name: "Firefox"
         icon: "firefox"
         command: "firefox"
-    }
-    
-    ListElement {
-        name: "Settings"
-        icon: "preferences-system"
-        command: "gnome-control-center"
     }
 }
 

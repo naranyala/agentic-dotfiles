@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
 import "Config.qml" as ConfigModule
+import "SessionSection.qml" as SessionModule
 
 Rectangle {
     id: barContainer
@@ -65,10 +66,27 @@ Rectangle {
         }
         
         // ───────────────────────────────────────────────────
-        // Right Section - System Tray & Clock
+        // Right Section - System Tray, Clock & Session
         // ───────────────────────────────────────────────────
         
         SystemTraySection {
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            Layout.preferredHeight: parent.height - (config.padding * 2)
+            config: barContainer.config
+        }
+        
+        // Separator
+        Rectangle {
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 20
+            color: config.borderColor
+        }
+        
+        // ───────────────────────────────────────────────────
+        // Session Section - Power Menu
+        // ───────────────────────────────────────────────────
+        
+        SessionModule.SessionSection {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.preferredHeight: parent.height - (config.padding * 2)
             config: barContainer.config

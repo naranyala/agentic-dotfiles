@@ -1,0 +1,854 @@
+# ═══════════════════════════════════════════════════════════
+# Starship Prompt Configuration
+# https://starship.rs/config/
+# ═══════════════════════════════════════════════════════════
+
+# ───────────────────────────────────────────────────────────
+# Format
+# ───────────────────────────────────────────────────────────
+
+format = """
+[┌───────────────────────────────────────────────────────](bold green)
+[│](bold green)$directory$rust$python$nodejs$golang$java$git_branch$git_status
+[└─>](bold green) $character """
+
+# Continuation prompt
+continuation_prompt = "[...](dim green) "
+
+# ───────────────────────────────────────────────────────────
+# AWS
+# ───────────────────────────────────────────────────────────
+
+[aws]
+format = 'on [$(aws::style)](aws_style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Azure
+# ───────────────────────────────────────────────────────────
+
+[azure]
+format = 'on [$(azure::style)](azure_style) '
+style = "blue bold"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Battery
+# ───────────────────────────────────────────────────────────
+
+[battery]
+full_symbol = "󰁹"
+charging_symbol = "󰂄"
+discharging_symbol = "󰁿"
+unknown_symbol = "󰁽"
+empty_symbol = "󰁺"
+format = '[$symbol$percentage](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Beam
+# ───────────────────────────────────────────────────────────
+
+[beam]
+symbol = "󰢖 "
+format = 'via [$symbol($version )](style)'
+style = "bold magenta"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Buf
+# ───────────────────────────────────────────────────────────
+
+[buf]
+symbol = "󰮩 "
+format = '[$symbol$version](style) '
+style = "bold pink"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Bun
+# ───────────────────────────────────────────────────────────
+
+[bun]
+symbol = "󰛄 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# C
+# ───────────────────────────────────────────────────────────
+
+[c]
+symbol = "󰙱 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Character
+# ───────────────────────────────────────────────────────────
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"
+vimcmd_symbol = "[󰁮](bold green)"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# CockroachDB
+# ───────────────────────────────────────────────────────────
+
+[cockroachdb]
+symbol = "󰪃 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Command Duration
+# ───────────────────────────────────────────────────────────
+
+[command_duration]
+min_time = 500
+format = '[$duration](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Container
+# ───────────────────────────────────────────────────────────
+
+[container]
+format = '[$symbol$runtime](style) '
+style = "bold blue"
+symbol = "�的优势"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Crystal
+# ───────────────────────────────────────────────────────────
+
+[crystal]
+symbol = "󰠟 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Dart
+# ───────────────────────────────────────────────────────────
+
+[dart]
+symbol = "󰣖 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Deno
+# ───────────────────────────────────────────────────────────
+
+[deno]
+symbol = "󰎙 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Directory
+# ───────────────────────────────────────────────────────────
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold cyan"
+read_only = " 󰌾"
+read_only_style = "red"
+home_symbol = "~"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Docker Context
+# ───────────────────────────────────────────────────────────
+
+[docker_context]
+format = 'via [$symbol$context](style) '
+style = "blue bold"
+symbol = "󰡨 "
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Dotnet
+# ───────────────────────────────────────────────────────────
+
+[dotnet]
+symbol = "󰣚 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Elixir
+# ───────────────────────────────────────────────────────────
+
+[elixir]
+symbol = "󰴤 "
+format = '[$symbol$version](style) '
+style = "bold magenta"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Elm
+# ───────────────────────────────────────────────────────────
+
+[elm]
+symbol = "󰘥 "
+format = '[$symbol$version](style) '
+style = "bold cyan"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Env
+# ───────────────────────────────────────────────────────────
+
+[env]
+symbol = "󰈙 "
+format = 'with [$env_value]($style) '
+style = "bold yellow"
+variable = ""
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Erlang
+# ───────────────────────────────────────────────────────────
+
+[erlang]
+symbol = "󰛣 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Fill
+# ───────────────────────────────────────────────────────────
+
+[fill]
+symbol = "."
+style = "bold black"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Fossil
+# ───────────────────────────────────────────────────────────
+
+[fossil]
+symbol = "󰛳 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# FTL
+# ───────────────────────────────────────────────────────────
+
+[ftl]
+symbol = "󰊛 "
+format = '[$symbol$version](style) '
+style = "bold purple"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# GCC
+# ───────────────────────────────────────────────────────────
+
+[gcc]
+symbol = "󰙱 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Git Branch
+# ───────────────────────────────────────────────────────────
+
+[git_branch]
+symbol = "󰘬 "
+format = '[$symbol$branch](style) '
+style = "bold purple"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Git Commit
+# ───────────────────────────────────────────────────────────
+
+[git_commit]
+commit_hash_length = 7
+format = '([\[$hash\]]($style) )'
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Git Metrics
+# ───────────────────────────────────────────────────────────
+
+[git_metrics]
+added_style = "bold green"
+deleted_style = "bold red"
+format = '[$added$deleted](style) '
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Git Status
+# ───────────────────────────────────────────────────────────
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "bold green"
+conflicted = "󰛿"
+ahead = "󰜰"
+behind = "󰜭"
+diverged = "󰘧"
+untracked = "󰊠"
+stashed = "󰈞"
+modified = "󰝁"
+staged = '++'
+renamed = "󰁘"
+deleted = "󰍵"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Go
+# ───────────────────────────────────────────────────────────
+
+[golang]
+symbol = "󰏓 "
+format = '[$symbol$version](style) '
+style = "bold cyan"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Haskell
+# ───────────────────────────────────────────────────────────
+
+[haskell]
+symbol = "󰲒 "
+format = '[$symbol$version](style) '
+style = "bold purple"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Haxe
+# ───────────────────────────────────────────────────────────
+
+[haxe]
+symbol = "󰌞 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Helm
+# ───────────────────────────────────────────────────────────
+
+[helm]
+symbol = "󰠱 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Homebrew
+# ───────────────────────────────────────────────────────────
+
+[homebrew]
+symbol = "󰊗 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# ICU Message Format
+# ───────────────────────────────────────────────────────────
+
+[icu_message_format]
+symbol = "󰏲 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Java
+# ───────────────────────────────────────────────────────────
+
+[java]
+symbol = "󰬷 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Jobs
+# ───────────────────────────────────────────────────────────
+
+[jobs]
+format = "$symbol$number"
+symbol = "󰎙 "
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Julia
+# ───────────────────────────────────────────────────────────
+
+[julia]
+symbol = "󠁪 "
+format = '[$symbol$version](style) '
+style = "bold purple"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Kotlin
+# ───────────────────────────────────────────────────────────
+
+[kotlin]
+symbol = "󱈙 "
+format = '[$symbol$version](style) '
+style = "bold magenta"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Kubernetes
+# ───────────────────────────────────────────────────────────
+
+[kubernetes]
+symbol = "󰠴 "
+format = '[$symbol$context\($namespace\)](style) '
+style = "bold blue"
+disabled = false
+show_namespace = true
+
+# ───────────────────────────────────────────────────────────
+# Lambda
+# ───────────────────────────────────────────────────────────
+
+[lambda]
+symbol = "󰂎 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Lua
+# ───────────────────────────────────────────────────────────
+
+[lua]
+symbol = "󰢱 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Marklogic
+# ───────────────────────────────────────────────────────────
+
+[marklogic]
+symbol = "󰆼 "
+format = '[$symbol$version](style) '
+style = "bold purple"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Meson
+# ───────────────────────────────────────────────────────────
+
+[meson]
+symbol = "󰈙 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Minecraft
+# ───────────────────────────────────────────────────────────
+
+[minecraft]
+symbol = "󰏿 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Mix
+# ───────────────────────────────────────────────────────────
+
+[mix]
+symbol = "󰒢 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Nim
+# ───────────────────────────────────────────────────────────
+
+[nim]
+symbol = "󰆧 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Nix-shell
+# ───────────────────────────────────────────────────────────
+
+[nix_shell]
+symbol = "󰔞 "
+format = '[$symbol$name](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# NodeJS
+# ───────────────────────────────────────────────────────────
+
+[nodejs]
+symbol = "󰎙 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# OCaml
+# ───────────────────────────────────────────────────────────
+
+[ocaml]
+symbol = "󰔜 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# OpenSSL
+# ───────────────────────────────────────────────────────────
+
+[openssl]
+symbol = "󰌆 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# OS
+# ───────────────────────────────────────────────────────────
+
+[os]
+format = '[$name](style) '
+style = "bold white"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Package
+# ───────────────────────────────────────────────────────────
+
+[package]
+symbol = "󰏗 "
+format = '[$symbol$version](style) '
+style = "208 bold"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Perl
+# ───────────────────────────────────────────────────────────
+
+[perl]
+symbol = "󰏌 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# PHP
+# ───────────────────────────────────────────────────────────
+
+[php]
+symbol = "󰌟 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Pijul Channel
+# ───────────────────────────────────────────────────────────
+
+[pijul_channel]
+symbol = "󰟔 "
+format = '[$symbol$channel](style) '
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Python
+# ───────────────────────────────────────────────────────────
+
+[python]
+symbol = "󰌠 "
+format = '[$symbol$version]($style) '
+style = "bold yellow"
+pyenv_version_name = false
+python_version = ""
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# R
+# ───────────────────────────────────────────────────────────
+
+[r]
+symbol = "󰟔 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Racket
+# ───────────────────────────────────────────────────────────
+
+[racket]
+symbol = "󰪝 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Red
+# ───────────────────────────────────────────────────────────
+
+[red]
+symbol = "󰛖 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Reg
+# ───────────────────────────────────────────────────────────
+
+[reg]
+symbol = "󰀓 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Ruby
+# ───────────────────────────────────────────────────────────
+
+[ruby]
+symbol = "󰴭 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Rust
+# ───────────────────────────────────────────────────────────
+
+[rust]
+symbol = "󱘗 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Scala
+# ───────────────────────────────────────────────────────────
+
+[scala]
+symbol = "󰜸 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Shell
+# ───────────────────────────────────────────────────────────
+
+[shell]
+bash_indicator = ""
+fish_indicator = ""
+ion_indicator = ""
+powershell_indicator = ""
+zsh_indicator = ""
+disabled = false
+format = '[$indicator]($style) '
+style = "plain"
+
+# ───────────────────────────────────────────────────────────
+# SHLVL
+# ───────────────────────────────────────────────────────────
+
+[shlvl]
+format = '[$symbol$shlvl](style) '
+style = "bold yellow"
+symbol = "󰎙 "
+max = 2
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Singularity
+# ───────────────────────────────────────────────────────────
+
+[singularity]
+symbol = "󰚂 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Starforge
+# ───────────────────────────────────────────────────────────
+
+[starforge]
+symbol = "󰠱 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Status
+# ───────────────────────────────────────────────────────────
+
+[status]
+format = '[$symbol$common_meaning](style) '
+symbol = "󰘗"
+style = "bold green"
+pipe_error_symbol = "󰀱"
+background_error = false
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Sudo
+# ───────────────────────────────────────────────────────────
+
+[sudo]
+symbol = "󰌆 "
+format = '[$symbol](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Swift
+# ───────────────────────────────────────────────────────────
+
+[swift]
+symbol = "󰛥 "
+format = '[$symbol$version](style) '
+style = "bold red"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Terraform
+# ───────────────────────────────────────────────────────────
+
+[terraform]
+symbol = "󰑉 "
+format = '[$symbol$version$workspace](style) '
+style = "bold purple"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Time
+# ───────────────────────────────────────────────────────────
+
+[time]
+format = '[$time]($style) '
+style = "bold yellow"
+disabled = true
+time_format = "%T"
+utc_time_offset = "local"
+use_12hr = false
+
+# ───────────────────────────────────────────────────────────
+# Tmux
+# ───────────────────────────────────────────────────────────
+
+[tmux]
+symbol = "󰒢 "
+format = '[$symbol$session](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Unicode
+# ───────────────────────────────────────────────────────────
+
+[unicode]
+symbol = "󰇖 "
+format = '[$symbol$version](style) '
+style = "bold green"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Vala
+# ───────────────────────────────────────────────────────────
+
+[vala]
+symbol = "󰚼 "
+format = '[$symbol$version](style) '
+style = "bold magenta"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Vagrant
+# ───────────────────────────────────────────────────────────
+
+[vagrant]
+symbol = "󰜺 "
+format = '[$symbol$version](style) '
+style = "bold blue"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# VCsh
+# ───────────────────────────────────────────────────────────
+
+[vcsh]
+symbol = "󰘦 "
+format = '[$symbol$repo](style) '
+style = "bold green"
+disabled = true
+
+# ───────────────────────────────────────────────────────────
+# Zig
+# ───────────────────────────────────────────────────────────
+
+[zig]
+symbol = "󰕮 "
+format = '[$symbol$version](style) '
+style = "bold yellow"
+disabled = false
+
+# ───────────────────────────────────────────────────────────
+# Custom Commands
+# ───────────────────────────────────────────────────────────
+
+# fnm (Fast Node Manager)
+[custom.fnm]
+command = "fnm current"
+when = "test -d $HOME/.local/share/fnm/fnm-versions/*"
+symbol = "󰎙 "
+style = "bold green"
+format = '[$symbol($output )](style)'
+disabled = false
+
+# Niri window manager indicator
+[custom.niri]
+command = "echo 'Niri'"
+when = "test \"$XDG_CURRENT_DESKTOP\" = \"Niri\""
+symbol = "󰍜 "
+style = "bold purple"
+format = '[$symbol($output )](style)'
+disabled = false
