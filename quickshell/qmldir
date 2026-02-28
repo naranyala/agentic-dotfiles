@@ -1,0 +1,11 @@
+# ═══════════════════════════════════════════════════════════
+# QML Module Definition
+# ═══════════════════════════════════════════════════════════
+
+module QuickshellDotfiles 1.0
+
+Config.qml
+BarContainer.qml
+StartSection.qml
+TaskList.qml
+SystemTraySection.qml

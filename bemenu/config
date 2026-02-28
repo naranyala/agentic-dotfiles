@@ -1,0 +1,36 @@
+# Bemenu Configuration
+# Application launcher for Niri
+
+# Font (cross-platform)
+--font=Sans Serif 12
+
+# Colors (Windows 11 dark theme inspired)
+--tb=#202020        # Title background
+--tf=#ffffff        # Title foreground
+--nb=#202020        # Normal background
+--nf=#cccccc        # Normal foreground
+--hb=#3a3a3a        # Highlighted background
+--hf=#ffffff        # Highlighted foreground
+--fb=#202020        # Feedback background
+--ff=#ffffff        # Feedback foreground
+--sb=#202020        # Selected background
+--sf=#4a9eff        # Selected foreground
+--sc=#4a9eff        # Selected highlight
+--ab=#202020        # Alternative background
+--af=#cccccc        # Alternative foreground
+
+# Layout
+--line-height=0
+--lines=10
+--width-factor=0.3
+--horizontal=no
+--center
+
+# Behavior
+--ignorecase
+--regex
+--no-exec
+--no-overwrite
+
+# Prompt
+--prompt="Apps > "

@@ -1,0 +1,328 @@
+// ═══════════════════════════════════════════════════════════
+// Niri Window Manager Configuration
+// Designed for Windows-like experience with Quickshell
+// ═══════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────
+// Environment Variables
+// ───────────────────────────────────────────────────────────
+
+environment {
+    // Disable animations for better performance
+    WLR_NO_HARDWARE_CURSORS "1"
+    // Enable fractional scaling if needed
+    WLR_DRM_NO_ATOMIC "1"
+}
+
+// ───────────────────────────────────────────────────────────
+// Input Configuration
+// ───────────────────────────────────────────────────────────
+
+input {
+    keyboard {
+        xkb {
+            // Set your layout here (e.g., "us", "de", "fr")
+            layout "us"
+        }
+        // Repeat rate configuration
+        repeat-delay 300
+        repeat-rate 50
+    }
+
+    touchpad {
+        // Enable natural scrolling
+        natural-scroll
+        // Enable tap-to-click
+        tap
+        // Enable drag while tapping
+        tap-button-map "left-middle-right"
+        // Disable while typing
+        disable-while-typing
+    }
+
+    mouse {
+        // Mouse acceleration profile
+        accel-profile "flat"
+    }
+}
+
+// ───────────────────────────────────────────────────────────
+// Output Configuration (Monitors)
+// Uncomment and adjust for your setup
+// ───────────────────────────────────────────────────────────
+
+//output "DP-1" {
+//    position 0 0
+//    scale 1.0
+//    // resolution 1920x1080
+//    // refresh 60.0
+//}
+
+// ───────────────────────────────────────────────────────────
+// Layout Configuration
+// ───────────────────────────────────────────────────────────
+
+layout {
+    // Default gap between windows
+    gaps 8
+
+    // Outer gaps (margin from screen edges)
+    outer-gaps 8
+
+    // Background color (visible in gaps)
+    background-color "#1a1a2e"
+
+    // Focus ring configuration
+    focus-ring {
+        width 2
+        color "#4a9eff"
+        // Show focus ring on all windows, not just focused
+        // on-all-windows
+    }
+
+    // Border configuration
+    border {
+        width 1
+        color "#333333"
+    }
+
+    // Shadow configuration
+    shadow {
+        on
+        draw-behind-window true
+        softness 20
+        spread 5
+        offset 0 10
+        color "#00000080"
+    }
+}
+
+// ───────────────────────────────────────────────────────────
+// Window Rules
+// ───────────────────────────────────────────────────────────
+
+// General window rules
+window-rule {
+    // Float specific applications by window type
+    open-window-as-floating "file_progress"
+    open-window-as-floating "confirm"
+    open-window-as-floating "dialog"
+    open-window-as-floating "splash"
+    open-window-as-floating "toolbar"
+    open-window-as-floating "utility"
+    
+    // Draw border without background
+    draw-border-with-background false
+}
+
+// Application-specific floating rules
+window-rule {
+    app-id "firefox" title "Picture-in-Picture" {
+        open-window-as-floating
+        default-column-width 400
+        default-window-height 300
+    }
+}
+
+window-rule {
+    app-id "pavucontrol" {
+        open-window-as-floating
+    }
+}
+
+window-rule {
+    app-id "nm-connection-editor" {
+        open-window-as-floating
+    }
+}
+
+window-rule {
+    app-id "blueman-manager" {
+        open-window-as-floating
+    }
+}
+
+// ───────────────────────────────────────────────────────────
+// Cursor Configuration
+// ───────────────────────────────────────────────────────────
+
+cursor {
+    // Cursor theme and size
+    theme "Adwaita"
+    size 24
+    // Hide cursor while typing
+    hide-when-typing
+}
+
+// ───────────────────────────────────────────────────────────
+// Hotkey Overlay
+// ───────────────────────────────────────────────────────────
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+// ───────────────────────────────────────────────────────────
+// Animation Configuration
+// ───────────────────────────────────────────────────────────
+
+animations {
+    // Enable animations
+    on
+
+    // Window open/close animation
+    window-open-close {
+        spring 200 1.5 0.0
+    }
+
+    // Window move/resize animation
+    window-move-resize {
+        spring 250 1.2 0.0
+    }
+
+    // Workspace switch animation
+    workspace-switch {
+        spring 300 1.0 0.0
+    }
+}
+
+// ───────────────────────────────────────────────────────────
+// Keybindings
+// ───────────────────────────────────────────────────────────
+
+binds {
+    // Super key (Windows key)
+    Mod {
+        // ───────────────────────────────────────────────────
+        // Application Launching
+        // ───────────────────────────────────────────────────
+        Return spawn "kitty"
+        D spawn "launch.sh"
+        E spawn "nautilus"
+        W spawn "firefox"
+
+        // ───────────────────────────────────────────────────
+        // Screenshots
+        // ───────────────────────────────────────────────────
+        Print spawn "grimblast --notify --freeze copy screen"
+        A-Print spawn "grimblast --notify --freeze copy area"
+
+        // ───────────────────────────────────────────────────
+        // Window Management
+        // ───────────────────────────────────────────────────
+        Q close-window
+        F fullscreen-window
+        Space toggle-floating-window
+        C center-window
+        N toggle-window-columnar
+
+        // ───────────────────────────────────────────────────
+        // Window Focus (Vim-style)
+        // ───────────────────────────────────────────────────
+        H focus-column-left
+        J focus-window-down
+        K focus-window-up
+        L focus-column-right
+
+        // ───────────────────────────────────────────────────
+        // Window Movement
+        // ───────────────────────────────────────────────────
+        S-Down move-column-down
+        S-Up move-column-up
+        S-Left move-column-left
+        S-Right move-column-right
+
+        // ───────────────────────────────────────────────────
+        // Column Width Adjustment
+        // ───────────────────────────────────────────────────
+        O consume-or-expel-window-left
+        P consume-or-expel-window-right
+        S-O move-column-left
+        S-P move-column-right
+
+        // ───────────────────────────────────────────────────
+        // Workspace Navigation
+        // ───────────────────────────────────────────────────
+        Tab focus-workspace-next
+        S-Tab focus-workspace-prev
+        Home focus-workspace 1
+        End focus-workspace 10
+
+        // Workspace switching (1-9)
+        1 focus-workspace 1
+        2 focus-workspace 2
+        3 focus-workspace 3
+        4 focus-workspace 4
+        5 focus-workspace 5
+        6 focus-workspace 6
+        7 focus-workspace 7
+        8 focus-workspace 8
+        9 focus-workspace 9
+        0 focus-workspace 10
+
+        // Move window to workspace
+        S-1 move-window-to-workspace 1
+        S-2 move-window-to-workspace 2
+        S-3 move-window-to-workspace 3
+        S-4 move-window-to-workspace 4
+        S-5 move-window-to-workspace 5
+        S-6 move-window-to-workspace 6
+        S-7 move-window-to-workspace 7
+        S-8 move-window-to-workspace 8
+        S-9 move-window-to-workspace 9
+        S-0 move-window-to-workspace 10
+
+        // ───────────────────────────────────────────────────
+        // System Controls
+        // ───────────────────────────────────────────────────
+        B spawn "blueman-manager"
+        M spawn "pavucontrol"
+        R spawn "quickshell" "reload"
+        L spawn "hyprlock"
+        X spawn "wlogout"
+    }
+
+    // Alt keybindings (media keys passthrough)
+    Alt {
+        F1 spawn "playerctl previous"
+        F2 spawn "playerctl play-pause"
+        F3 spawn "playerctl next"
+    }
+
+    // XF86 keys (media/brightness)
+    XF86AudioRaiseVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+    XF86AudioLowerVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    XF86AudioMute spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    XF86AudioMicMute spawn "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    XF86MonBrightnessUp spawn "brightnessctl set +10%"
+    XF86MonBrightnessDown spawn "brightnessctl set 10%-"
+
+    // Mod + XF86 for finer control
+    Mod {
+        XF86AudioRaiseVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+"
+        XF86AudioLowerVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
+        XF86MonBrightnessUp spawn "brightnessctl set +5%"
+        XF86MonBrightnessDown spawn "brightnessctl set 5%-"
+    }
+}
+
+// ───────────────────────────────────────────────────────────
+// Startup Applications
+// ───────────────────────────────────────────────────────────
+
+spawn-at-startup "quickshell"
+spawn-at-startup "dunst"
+spawn-at-startup "hyprpolkitagent"
+spawn-at-startup "nm-applet" "--indicator"
+
+// ───────────────────────────────────────────────────────────
+// Layer Rules
+// ───────────────────────────────────────────────────────────
+
+layer-rule {
+    namespace "notifications"
+}
+
+layer-rule {
+    namespace "quickshell"
+}

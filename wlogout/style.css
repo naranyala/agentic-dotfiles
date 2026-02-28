@@ -1,0 +1,50 @@
+# Wlogout Power Menu Configuration
+# Windows-style power menu
+
+window {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    background-color: rgba(32, 32, 32, 0.95);
+    border-radius: 12px;
+}
+
+button {
+    background-color: rgba(58, 58, 58, 0.8);
+    color: #ffffff;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    margin: 12px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus, button:active, button:hover {
+    background-color: rgba(74, 158, 255, 0.3);
+    border-color: #4a9eff;
+    color: #ffffff;
+}
+
+#lock {
+    background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+    background-image: image(url("/usr/share/wlogout/icons/hibernate.png"), url("/usr/local/share/wlogout/icons/hibernate.png"));
+}
+
+#shutdown {
+    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+}

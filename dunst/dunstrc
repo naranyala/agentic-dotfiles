@@ -1,0 +1,100 @@
+# Dunst Notification Daemon Configuration
+# A lightweight and customizable notification daemon
+
+[global]
+    # Display
+    monitor = 0
+    follow = mouse
+    width = 350
+    height = 100
+    origin = bottom-right
+    offset = 10x10
+    scale = 0
+    notification_limit = 5
+    progress_bar = true
+    progress_bar_height = 10
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    indicate_hidden = yes
+    transparency = 10
+    separator_height = 2
+    padding = 12
+    horizontal_padding = 12
+    text_icon_padding = 12
+    frame_width = 1
+    frame_color = "#404040"
+    separator_color = frame
+    sort = yes
+    idle_threshold = 120
+    
+    # Text
+    font = Sans Serif 11
+    line_height = 0
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    
+    # Icons
+    enable_recursive_icon_lookup = true
+    icon_theme = Papirus-Dark
+    icon_path = /usr/share/icons/Papirus-Dark/48x48/status/:/usr/share/icons/Papirus-Dark/48x48/devices/
+    default_icon = dialog-information
+    
+    # Shortcuts
+    browser = /usr/bin/firefox
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    corner_radius = 8
+    ignore_dbusclose = false
+    force_xwayland = false
+    force_xinerama = false
+    
+    # Mouse
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#202020"
+    foreground = "#ffffff"
+    frame_color = "#404040"
+    timeout = 5
+
+[urgency_normal]
+    background = "#202020"
+    foreground = "#ffffff"
+    frame_color = "#4a9eff"
+    timeout = 10
+
+[urgency_critical]
+    background = "#202020"
+    foreground = "#ffffff"
+    frame_color = "#ff4444"
+    timeout = 0
+
+# Application-specific rules
+[app-nautilus]
+    appname = "nautilus"
+    urgency = low
+    timeout = 5
+
+[app-firefox]
+    appname = "firefox"
+    urgency = low
+
+[app-volume]
+    appname = "volume"
+    urgency = low
+    timeout = 2
+    position = bottom-right
+    width = 200
+    height = 50
